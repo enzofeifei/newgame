@@ -591,45 +591,29 @@ function closeTextbook() {
   tbUnitId = null;
 }
 
-// ========== TTS ==========
-// ========== TTS (mobile-friendly) ==========
-var speechReady = false;
-var speechVoices = [];
-function initSpeech() {
-  if (speechReady) return;
-  speechReady = true;
-  if (!('speechSynthesis' in window)) return;
-  speechVoices = window.speechSynthesis.getVoices();
-  if (speechVoices.length === 0) {
-    window.speechSynthesis.onvoiceschanged = function() {
-      speechVoices = window.speechSynthesis.getVoices();
-    };
-  }
-}
+// ========== TTS (Google Audio for mobile + desktop) ==========
+var audioCache = {};
 function speak(text, cb) {
-  initSpeech();
-  // Visual feedback - show the word being spoken
   showSpeechBubble(text);
-  if (!('speechSynthesis' in window)) { if(cb)cb(); return; }
-  try {
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.1;
-    // Try to find an English voice
-    var enVoice = speechVoices.find(function(v){ return v.lang.indexOf('en')===0; });
-    if (enVoice) u.voice = enVoice;
-    if (cb) u.onend = cb;
-    // iOS workaround: sometimes need to re-speak after a delay
-    window.speechSynthesis.speak(u);
-    // Chrome mobile bug workaround: resume if paused
-    if (window.speechSynthesis.paused) {
-      setTimeout(function(){ window.speechSynthesis.resume(); }, 100);
-    }
-  } catch(e) {
+  var url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + encodeURIComponent(text);
+  var audio = audioCache[text];
+  if (!audio) { audio = new Audio(url); audio.preload = 'auto'; audioCache[text] = audio; }
+  else { audio.currentTime = 0; }
+  audio.onended = function() { if (cb) cb(); };
+  audio.onerror = function() {
+    // Fallback to speechSynthesis
     if (cb) cb();
-  }
+    if ('speechSynthesis' in window) {
+      try { var u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.8; window.speechSynthesis.speak(u); } catch(e) {}
+    }
+  };
+  var p = audio.play();
+  if (p) { p.catch(function() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); var u2 = new SpeechSynthesisUtterance(text); u2.lang = 'en-US'; u2.rate = 0.8; if(cb)u2.onend=cb; window.speechSynthesis.speak(u2); } catch(e) { if(cb)cb(); }
+    } else { if(cb)cb(); }
+  }); }
 }
-// Show text bubble indicating what's being spoken
 function showSpeechBubble(text) {
   var old = document.getElementById('speech-bubble');
   if (old) old.remove();
@@ -638,15 +622,10 @@ function showSpeechBubble(text) {
   bubble.textContent = '🔊 ' + text;
   bubble.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#FF6B35;color:#fff;padding:12px 24px;border-radius:30px;font-size:1.1em;font-weight:700;z-index:300;box-shadow:0 4px 20px rgba(0,0,0,.3);animation:popIn .3s ease;pointer-events:none;max-width:90vw;text-align:center;font-family:var(--font-main)';
   document.body.appendChild(bubble);
-  setTimeout(function(){ 
-    if (bubble.parentNode) {
-      bubble.style.opacity = '0';
-      bubble.style.transition = 'opacity .3s';
-      setTimeout(function(){ if(bubble.parentNode)bubble.remove(); }, 300);
-    }
+  setTimeout(function(){
+    if(bubble.parentNode){ bubble.style.opacity='0'; bubble.style.transition='opacity .3s'; setTimeout(function(){ if(bubble.parentNode)bubble.remove(); },300); }
   }, 2000);
 }
-
 
 // ========== SCORING & SOUND ==========
 function addScore(pts) {
