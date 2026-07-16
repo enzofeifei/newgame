@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐯 Join In 英语学习乐园 - 三年级上册</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#FF6B35;--s:#FFD23F;--a:#06D6A0;--sky:#87CEEB;--pink:#FF6B9D;--purple:#C77DFF;--w:#FFF;--bg:#FFF8E7;--t:#333;--sh:0 6px 20px rgba(0,0,0,.12);--r:20px;--f:"Comic Sans MS","Microsoft YaHei",cursive,sans-serif}
+body{font-family:var(--f);background:linear-gradient(135deg,#FFE0B2 0%,#FFF8E7 30%,#E8F5E9 60%,#E3F2FD 100%);min-height:100vh;overflow-x:hidden;user-select:none}
+.bg-clouds{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.cloud{position:absolute;background:rgba(255,255,255,.7);border-radius:50%;animation:floatCloud linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud1{width:120px;height:50px;top:8%;left:-150px;animation-duration:25s}
+.cloud1::before{width:50px;height:50px;top:-25px;left:25px}
+.cloud1::after{width:70px;height:40px;top:-15px;left:50px}
+.cloud2{width:100px;height:40px;top:20%;left:-120px;animation-duration:30s;animation-delay:5s}
+.cloud2::before{width:40px;height:40px;top:-20px;left:20px}
+.cloud2::after{width:55px;height:30px;top:-10px;left:45px}
+.cloud3{width:140px;height:55px;top:50%;left:-160px;animation-duration:28s;animation-delay:10s}
+.cloud3::before{width:55px;height:55px;top:-28px;left:30px}
+.cloud3::after{width:75px;height:45px;top:-18px;left:60px}
+.cloud4{width:110px;height:45px;top:70%;left:-130px;animation-duration:32s;animation-delay:3s}
+.cloud4::before{width:45px;height:45px;top:-22px;left:22px}
+.cloud4::after{width:60px;height:35px;top:-12px;left:50px}
+@keyframes floatCloud{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 300px))}}
+.container{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:20px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.screen{display:none;width:100%}
+.screen.active{display:flex;flex-direction:column;align-items:center}
+#start-screen{text-align:center;animation:fadeInUp .8s ease-out}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.game-title{font-size:2.6em;font-weight:900;background:linear-gradient(135deg,#FF6B35,#FF1493,#C77DFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:15px 0 8px}
+.game-subtitle{font-size:1.1em;color:#666;margin-bottom:25px}
+.toby-container{position:relative;width:180px;height:200px;margin:0 auto 25px;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;font-family:var(--f);font-size:1.2em;font-weight:700;border:none;border-radius:50px;cursor:pointer;transition:all .3s cubic-bezier(.175,.885,.32,1.275);box-shadow:var(--sh)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#FF6B35,#FF8C42);color:#fff;font-size:1.4em;padding:16px 45px}
+.btn-small{padding:9px 20px;font-size:.95em}
+.btn-back{background:rgba(255,255,255,.9);color:#666;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-top:12px}
+.btn-accent{background:linear-gradient(135deg,#C77DFF,#9B5DE5);color:#fff}
+.btn-yellow{background:linear-gradient(135deg,#FFD23F,#FFC107);color:#333}
+.btn-secondary{background:linear-gradient(135deg,#06D6A0,#0EBB88);color:#fff}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;width:100%;max-width:780px;animation:fadeInUp .6s ease-out}
+.unit-card{background:#fff;border-radius:var(--r);padding:20px;cursor:pointer;transition:all .3s ease;box-shadow:var(--sh);border:3px solid transparent;text-align:center}
+.unit-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.unit-card .unit-icon{font-size:2.8em;margin-bottom:8px}
+.unit-card .unit-name{font-size:1.15em;font-weight:700;color:#333;margin-bottom:4px}
+.unit-card .unit-name-en{font-size:.8em;color:#999}
+.unit-card .unit-stars{color:#FFD23F;font-size:.85em;margin-top:6px}
+.unit-card .progress-bar{height:6px;background:#eee;border-radius:3px;margin-top:8px;overflow:hidden}
+.unit-card .progress-fill{height:100%;background:linear-gradient(90deg,var(--a),var(--p));border-radius:3px;transition:width .5s ease}
+.unit-card .btn-row{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.unit-card .btn-row .btn{font-size:.85em;padding:8px 16px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:580px;margin:18px 0}
+.mode-card{background:#fff;border-radius:var(--r);padding:22px 18px;text-align:center;cursor:pointer;transition:all .3s ease;box-shadow:var(--sh);border:3px solid transparent}
+.mode-card:hover{transform:translateY(-4px) scale(1.02);border-color:var(--a)}
+.mode-card .mode-icon{font-size:2.3em;margin-bottom:8px}
+.mode-card .mode-name{font-size:1.05em;font-weight:700;color:#333}
+.game-header{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:680px;margin-bottom:18px;padding:12px 18px;background:#fff;border-radius:var(--r);box-shadow:var(--sh)}
+.score-display{display:flex;align-items:center;gap:6px;font-size:1.15em;font-weight:700}
+.progress-indicator{display:flex;gap:5px;align-items:center}
+.progress-dot{width:11px;height:11px;border-radius:50%;background:#ddd;transition:all .3s ease}
+.progress-dot.done{background:var(--a)}
+.progress-dot.current{background:var(--p);transform:scale(1.3)}
+.match-area{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%;max-width:680px}
+.match-left,.match-right{display:flex;flex-direction:column;gap:8px;flex:1;min-width:140px}
+.match-item{padding:12px 18px;background:#fff;border-radius:14px;text-align:center;font-size:1.1em;font-weight:700;cursor:pointer;transition:all .2s ease;box-shadow:0 3px 10px rgba(0,0,0,.08);border:3px solid transparent}
+.match-item:hover{border-color:var(--a);transform:scale(1.03)}
+.match-item.selected{border-color:var(--p);background:#FFF0E8;animation:pulse .8s ease-in-out infinite}
+.match-item.matched{border-color:var(--a);background:#E8FFF5;opacity:.7;pointer-events:none}
+.match-item.wrong{border-color:#F44;background:#FFE8E8;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,.4)}50%{box-shadow:0 0 0 12px rgba(255,107,53,0)}}
+.listen-area{text-align:center;width:100%;max-width:580px}
+.speaker-btn{font-size:3.5em;cursor:pointer;transition:all .2s ease;display:inline-block;margin:18px 0;animation:bounce 2s ease-in-out infinite;background:#fff;border-radius:50%;width:90px;height:90px;line-height:90px;box-shadow:var(--sh);border:none}
+.speaker-btn:hover{transform:scale(1.1)}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.choice-btn{padding:14px;background:#fff;border-radius:14px;font-size:1.15em;font-weight:700;cursor:pointer;border:3px solid transparent;transition:all .3s ease;box-shadow:0 3px 10px rgba(0,0,0,.08);font-family:var(--f)}
+.choice-btn:hover{border-color:var(--a);transform:scale(1.03)}
+.choice-btn.correct{border-color:var(--a);background:#E8FFF5}
+.choice-btn.wrong{border-color:#F44;background:#FFE8E8;animation:shake .4s ease}
+.spelling-area{text-align:center;width:100%;max-width:580px}
+.word-image{font-size:4.5em;margin:18px 0}
+.letter-slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.letter-slot{width:44px;height:52px;border:3px dashed #ccc;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4em;font-weight:900;background:#fff;transition:all .2s ease}
+.letter-slot.filled{border-style:solid;border-color:var(--a);background:#E8FFF5}
+.letter-choices{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.letter-choice{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--s),#FFE082);display:flex;align-items:center;justify-content:center;font-size:1.2em;font-weight:900;cursor:pointer;transition:all .2s ease;box-shadow:0 3px 8px rgba(0,0,0,.1);border:none;font-family:var(--f)}
+.letter-choice:hover{transform:scale(1.1)}
+.letter-choice.used{opacity:.3;pointer-events:none;transform:scale(.85)}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:460px;margin:0 auto}
+.memory-card{aspect-ratio:1;perspective:800px;cursor:pointer}
+.memory-card-inner{width:100%;height:100%;position:relative;transition:transform .5s cubic-bezier(.175,.885,.32,1.275);transform-style:preserve-3d}
+.memory-card.flipped .memory-card-inner{transform:rotateY(180deg)}
+.memory-card-front,.memory-card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8em;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.memory-card-front{background:linear-gradient(135deg,#FF6B35,#FF8C42);color:#fff;font-size:2.2em}
+.memory-card-back{background:#fff;transform:rotateY(180deg);font-size:1em;font-weight:700;padding:6px;text-align:center}
+.memory-card.matched .memory-card-back{background:#E8FFF5;border:3px solid var(--a)}
+.result-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.result-card{background:#fff;border-radius:25px;padding:35px 28px;text-align:center;max-width:380px;width:90%;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.result-stars{font-size:2.5em;margin:12px 0}
+.result-score{font-size:1.8em;font-weight:900;color:var(--p);margin:8px 0}
+.result-msg{font-size:1.1em;color:#666;margin-bottom:18px}
+.confetti-piece{position:fixed;z-index:200;pointer-events:none;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.tts-hint{font-size:.8em;color:#999;margin-top:4px}
+/* Textbook Viewer */
+.textbook-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:150;animation:fadeIn .3s ease}
+.textbook-viewer{background:linear-gradient(135deg,#FFFDE7,#FFF8E1);border-radius:20px;max-width:700px;width:95%;max-height:85vh;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;animation:slideUp .4s ease-out}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.textbook-header{background:linear-gradient(135deg,#FF6B35,#FF8C42);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.textbook-header h3{margin:0;font-size:1.3em}
+.textbook-pages{flex:1;overflow-y:auto;padding:20px;min-height:350px;max-height:55vh}
+.textbook-page{display:none;animation:pageFlip .4s ease}
+.textbook-page.active{display:block}
+@keyframes pageFlip{from{opacity:0;transform:rotateY(-15deg)}to{opacity:1;transform:rotateY(0)}}
+.textbook-page h2{text-align:center;color:var(--p);font-size:1.6em;margin-bottom:15px}
+.textbook-page .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.textbook-page .vocab-item{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform .2s}
+.textbook-page .vocab-item:hover{transform:scale(1.05)}
+.textbook-page .vocab-item .v-icon{font-size:2em}
+.textbook-page .vocab-item .v-en{font-size:1em;font-weight:700;color:#333;margin:4px 0}
+.textbook-page .vocab-item .v-zh{font-size:.85em;color:#999}
+.textbook-page .dialogue-box{background:#fff;border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.textbook-page .dialogue-line{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;padding:10px;background:#FFF8E7;border-radius:12px}
+.textbook-page .dialogue-line .d-avatar{font-size:2.5em;min-width:50px;text-align:center}
+.textbook-page .dialogue-line .d-text{flex:1;font-size:1.1em}
+.textbook-page .dialogue-line .d-text .d-en{font-weight:700;color:var(--p)}
+.textbook-page .dialogue-line .d-text .d-zh{font-size:.85em;color:#999;margin-top:2px}
+.textbook-page .character-row{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.textbook-page .character-card{background:#fff;border-radius:15px;padding:14px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.08);min-width:100px}
+.textbook-page .character-card .c-avatar{font-size:3em}
+.textbook-page .character-card .c-name{font-weight:700;color:var(--p);margin-top:4px}
+.textbook-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;border-top:1px solid #eee}
+.textbook-nav .page-indicator{font-size:.9em;color:#999}
+@media(max-width:600px){.game-title{font-size:1.8em}.mode-grid{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(3,1fr)}.unit-grid{grid-template-columns:1fr}.textbook-page .vocab-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bg-clouds">
+  <div class="cloud cloud1"></div><div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div><div class="cloud cloud4"></div>
+</div>
+<div class="container">
+<!-- START SCREEN -->
+<div class="screen active" id="start-screen">
+  <div class="toby-container">
+    <svg viewBox="0 0 180 200" style="width:100%;height:100%">
+      <ellipse cx="90" cy="140" rx="55" ry="55" fill="#FF8C00"/>
+      <ellipse cx="90" cy="145" rx="40" ry="30" fill="#FFF3E0"/>
+      <circle cx="90" cy="75" r="50" fill="#FF8C00"/>
+      <circle cx="55" cy="42" r="18" fill="#FF8C00"/><circle cx="55" cy="42" r="10" fill="#FFB74D"/>
+      <circle cx="125" cy="42" r="18" fill="#FF8C00"/><circle cx="125" cy="42" r="10" fill="#FFB74D"/>
+      <ellipse cx="90" cy="85" rx="35" ry="30" fill="#FFF3E0"/>
+      <ellipse cx="72" cy="72" rx="9" ry="10" fill="#fff"/><circle cx="74" cy="72" r="5" fill="#333"/><circle cx="76" cy="70" r="2" fill="#fff"/>
+      <ellipse cx="108" cy="72" rx="9" ry="10" fill="#fff"/><circle cx="110" cy="72" r="5" fill="#333"/><circle cx="112" cy="70" r="2" fill="#fff"/>
+      <ellipse cx="90" cy="82" rx="10" ry="7" fill="#E91E63"/>
+      <path d="M82 90 Q90 100 98 90" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="78" x2="65" y2="82" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="40" y1="88" x2="65" y2="88" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="115" y1="82" x2="140" y2="78" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="115" y1="88" x2="140" y2="88" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M90 28 L88 38" stroke="#E65100" stroke-width="4" stroke-linecap="round"/>
+      <path d="M78 30 L75 40" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+      <path d="M102 30 L105 40" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="45" cy="125" rx="18" ry="12" fill="#FF8C00" transform="rotate(-20,45,125)"/>
+      <ellipse cx="135" cy="125" rx="18" ry="12" fill="#FF8C00" transform="rotate(20,135,125)"/>
+      <ellipse cx="70" cy="190" rx="20" ry="10" fill="#FF8C00"/>
+      <ellipse cx="110" cy="190" rx="20" ry="10" fill="#FF8C00"/>
+      <path d="M135 165 Q165 155 160 130 Q158 115 150 110" fill="none" stroke="#FF8C00" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="150" cy="108" r="6" fill="#E65100"/>
+    </svg>
+  </div>
+  <h1 class="game-title">🐯 Join In 英语学习乐园 - 三年级上册</h1>
+  <p class="game-subtitle">📚 三年级上册 · 外研剑桥英语 · 互动游戏</p>
+  <button class="btn btn-primary" onclick="showScreen('unit-screen')">🎮 开始学习！</button>
+  <p style="margin-top:12px;color:#999;font-size:.8em;">👆 跟 Toby老虎一起快乐学英语吧！</p>
+</div>
+
+<!-- UNIT SELECTION -->
+<div class="screen" id="unit-screen">
+  <h2 style="font-size:1.8em;margin-bottom:8px;color:#333;">📖 选择学习单元</h2>
+  <p style="color:#666;margin-bottom:18px;">新版外研剑桥英语 Join In 三年级上册</p>
+  <div class="unit-grid" id="unit-grid"></div>
+  <button class="btn btn-back" onclick="showScreen('start-screen')">🏠 返回首页</button>
+</div>
+
+<!-- MODE SELECTION -->
+<div class="screen" id="mode-screen">
+  <h2 id="mode-unit-title" style="font-size:1.6em;margin-bottom:18px;color:#333;"></h2>
+  <div class="mode-grid">
+    <div class="mode-card" onclick="startGame('match')">
+      <div class="mode-icon">🔗</div><div class="mode-name">连线配对</div>
+      <p style="color:#999;font-size:.8em;">英语和中文连起来</p>
+    </div>
+    <div class="mode-card" onclick="startGame('listen')">
+      <div class="mode-icon">👂</div><div class="mode-name">听音选择</div>
+      <p style="color:#999;font-size:.8em;">听发音选正确答案</p>
+    </div>
+    <div class="mode-card" onclick="startGame('spell')">
+      <div class="mode-icon">✏️</div><div class="mode-name">拼写挑战</div>
+      <p style="color:#999;font-size:.8em;">拼出正确的单词</p>
+    </div>
+    <div class="mode-card" onclick="startGame('memory')">
+      <div class="mode-icon">🧠</div><div class="mode-name">记忆翻牌</div>
+      <p style="color:#999;font-size:.8em;">翻牌找配对</p>
+    </div>
+  </div>
+  <button class="btn btn-back" onclick="showScreen('unit-screen')">↩️ 返回选单元</button>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="game-screen">
+  <div class="game-header">
+    <button class="btn btn-small btn-back" onclick="exitGame()" style="margin:0;">↩ 退出</button>
+    <div class="score-display"><span class="stars">⭐</span><span id="game-score">0</span></div>
+    <div class="progress-indicator" id="game-progress"></div>
+  </div>
+  <h3 id="game-title" style="font-size:1.2em;margin-bottom:12px;color:#333;"></h3>
+  <div id="game-area" style="width:100%;"></div>
+</div>
+
+<!-- TEXTBOOK VIEWER -->
+<div class="textbook-overlay" id="textbook-overlay" style="display:none;" onclick="closeTextbook()">
+  <div class="textbook-viewer" onclick="event.stopPropagation()">
+    <div class="textbook-header">
+      <span>📖</span>
+      <h3 id="textbook-title">课本内容浏览</h3>
+      <button class="btn btn-small" style="background:rgba(255,255,255,.2);color:#fff;" onclick="closeTextbook()">✕</button>
+    </div>
+    <div class="textbook-pages" id="textbook-pages"></div>
+    <div class="textbook-nav">
+      <button class="btn btn-small btn-yellow" onclick="prevTextbookPage()">◀ 上一页</button>
+      <span class="page-indicator" id="page-indicator">1 / 1</span>
+      <button class="btn btn-small btn-accent" onclick="nextTextbookPage()">下一页 ▶</button>
+    </div>
+  </div>
+</div>
+
+<div id="result-overlay-container"></div>
+
+<script>
+// ========== UNIT DATA + TEXTBOOK PAGES ==========
+var UNITS = [
+  {
+    id:"starter", name:"预备单元", nameEn:"Starter Unit", icon:"👋",
+    vocab:[
+      {en:"Hello", zh:"你好", emoji:"👋"},
+      {en:"Hi", zh:"嗨", emoji:"🙋"},
+      {en:"Good morning", zh:"早上好", emoji:"🌅"},
+      {en:"I'm Toby", zh:"我是Toby", emoji:"🐯"},
+      {en:"What's your name?", zh:"你叫什么名字？", emoji:"❓"},
+      {en:"My name is ...", zh:"我的名字是...", emoji:"📛"},
+      {en:"Nice to meet you", zh:"很高兴认识你", emoji:"🤝"},
+      {en:"Goodbye", zh:"再见", emoji:"👋"}
+    ],
+    textbook:[
+      {title:"Welcome!", type:"vocab", content:"认识新朋友！Meet the characters!"},
+      {title:"Characters", type:"chars"},
+      {title:"Let's talk", type:"dialogue", lines:[
+        {who:"🐯 Toby", en:"Hello! I'm Toby.", zh:"你好！我是Toby。"},
+        {who:"👦 Pit", en:"Hi! My name is Pit.", zh:"嗨！我的名字叫Pit。"},
+        {who:"👧 Pat", en:"Hello! I'm Pat. Nice to meet you!", zh:"你好！我是Pat。很高兴认识你！"}
+      ]},
+      {title:"Sing a song", type:"song", content:"Hello, hello, hello! What's your name?\nHello, hello, hello! My name is Toby.\nNice to meet you! Nice to meet you!\nGoodbye, goodbye, goodbye to you!"}
+    ]
+  },
+  {
+    id:"unit1", name:"第一单元", nameEn:"Unit 1 \u00B7 Hello!", icon:"😀",
+    vocab:[
+      {en:"Hello", zh:"你好", emoji:"👋"},
+      {en:"Good morning", zh:"早上好", emoji:"🌅"},
+      {en:"Good afternoon", zh:"下午好", emoji:"☀️"},
+      {en:"Good evening", zh:"晚上好", emoji:"🌆"},
+      {en:"How are you?", zh:"你好吗？", emoji:"😊"},
+      {en:"I'm fine", zh:"我很好", emoji:"👍"},
+      {en:"Thank you", zh:"谢谢你", emoji:"🙏"},
+      {en:"And you?", zh:"你呢？", emoji:"🤔"}
+    ],
+    textbook:[
+      {title:"Hello!", type:"vocab", content:"学会问候！Learn to greet!"},
+      {title:"Greetings", type:"vocab"},
+      {title:"Let's talk", type:"dialogue", lines:[
+        {who:"🐯 Toby", en:"Good morning, Pit!", zh:"早上好，Pit！"},
+        {who:"👦 Pit", en:"Good morning, Toby! How are you?", zh:"早上好，Toby！你好吗？"},
+        {who:"🐯 Toby", en:"I'm fine. Thank you. And you?", zh:"我很好。谢谢你。你呢？"},
+        {who:"👦 Pit", en:"I'm fine too. Thank you!", zh:"我也很好。谢谢！"}
+      ]},
+      {title:"Chant", type:"song", content:"Good morning, good morning!\nHow are you today?\nI'm fine, I'm fine!\nThank you, have a nice day!"}
+    ]
+  },
+  {
+    id:"unit2", name:"第二单元", nameEn:"Unit 2 \u00B7 Numbers", icon:"🔢",
+    vocab:[
+      {en:"one", zh:"一", emoji:"1️⃣"},
+      {en:"two", zh:"二", emoji:"2️⃣"},
+      {en:"three", zh:"三", emoji:"3️⃣"},
+      {en:"four", zh:"四", emoji:"4️⃣"},
+      {en:"five", zh:"五", emoji:"5️⃣"},
+      {en:"six", zh:"六", emoji:"6️⃣"},
+      {en:"seven", zh:"七", emoji:"7️⃣"},
+      {en:"eight", zh:"八", emoji:"8️⃣"},
+      {en:"nine", zh:"九", emoji:"9️⃣"},
+      {en:"ten", zh:"十", emoji:"🔟"}
+    ],
+    textbook:[
+      {title:"Numbers 1-10", type:"vocab", content:"认识数字 1-10"},
+      {title:"Count with me!", type:"vocab"},
+      {title:"Let's talk", type:"dialogue", lines:[
+        {who:"🐯 Toby", en:"How many books?", zh:"多少本书？"},
+        {who:"👧 Pat", en:"One, two, three... five books!", zh:"一、二、三...五本书！"},
+        {who:"🐯 Toby", en:"Great! Let's count together!", zh:"太棒了！我们一起数！"}
+      ]},
+      {title:"Number Song", type:"song", content:"One, two, three, four, five,\nClap your hands and count to five!\nSix, seven, eight, nine, ten,\nNow let's count them all again!"}
+    ]
+  },
+  {
+    id:"unit3", name:"第三单元", nameEn:"Unit 3 \u00B7 Colours", icon:"🌈",
+    vocab:[
+      {en:"red", zh:"红色", emoji:"🔴"},
+      {en:"blue", zh:"蓝色", emoji:"🔵"},
+      {en:"yellow", zh:"黄色", emoji:"🟡"},
+      {en:"green", zh:"绿色", emoji:"🟢"},
+      {en:"orange", zh:"橙色", emoji:"🟠"},
+      {en:"purple", zh:"紫色", emoji:"🟣"},
+      {en:"pink", zh:"粉色", emoji:"💗"},
+      {en:"black", zh:"黑色", emoji:"⚫"},
+      {en:"white", zh:"白色", emoji:"⚪"}
+    ],
+    textbook:[
+      {title:"Colours", type:"vocab", content:"认识颜色"},
+      {title:"Rainbow colours", type:"vocab"},
+      {title:"Let's talk", type:"dialogue", lines:[
+        {who:"👧 Pat", en:"What colour is it?", zh:"这是什么颜色？"},
+        {who:"👦 Pit", en:"It's red!", zh:"这是红色的！"},
+        {who:"🐯 Toby", en:"I like blue. What about you?", zh:"我喜欢蓝色。你呢？"}
+      ]},
+      {title:"Colour Song", type:"song", content:"Red and yellow, blue and green,\nThe prettiest colours I've ever seen!\nOrange, purple, pink and white,\nAll the colours are so bright!"}
+    ]
+  },
+  {
+    id:"unit4", name:"第四单元", nameEn:"Unit 4 \u00B7 School", icon:"🎒",
+    vocab:[
+      {en:"book", zh:"书", emoji:"📖"},
+      {en:"pen", zh:"钢笔", emoji:"🖊️"},
+      {en:"pencil", zh:"铅笔", emoji:"✏️"},
+      {en:"ruler", zh:"尺子", emoji:"📏"},
+      {en:"eraser", zh:"橡皮擦", emoji:"🧹"},
+      {en:"schoolbag", zh:"书包", emoji:"🎒"},
+      {en:"pencil case", zh:"铅笔盒", emoji:"📦"},
+      {en:"notebook", zh:"笔记本", emoji:"📓"}
+    ],
+    textbook:[
+      {title:"School Things", type:"vocab", content:"认识文具"},
+      {title:"What's in your bag?", type:"vocab"},
+      {title:"Let's talk", type:"dialogue", lines:[
+        {who:"👦 Pit", en:"What's this?", zh:"这是什么？"},
+        {who:"👧 Pat", en:"It's a pencil.", zh:"这是一支铅笔。"},
+        {who:"🐯 Toby", en:"Open your schoolbag! Show me your book!", zh:"打开你的书包！给我看看你的书！"}
+      ]},
+      {title:"Classroom Chant", type:"song", content:"Book, pen, pencil, ruler too,\nThese are things we use at school!\nSchoolbag, eraser, notebook too,\nLet's all learn something new!"}
+    ]
+  },
+  {
+    id:"unit5", name:"第五单元", nameEn:"Unit 5 \u00B7 My Body", icon:"🦵",
+    vocab:[
+      {en:"head", zh:"头", emoji:"🗣️"},
+      {en:"eye", zh:"眼睛", emoji:"👁️"},
+      {en:"ear", zh:"耳朵", emoji:"👂"},
+      {en:"nose", zh:"鼻子", emoji:"👃"},
+      {en:"mouth", zh:"嘴巴", emoji:"👄"},
+      {en:"arm", zh:"手臂", emoji:"💪"},
+      {en:"hand", zh:"手", emoji:"✋"},
+      {en:"leg", zh:"腿", emoji:"🦵"},
+      {en:"foot", zh:"脚", emoji:"🦶"}
+    ],
+    textbook:[
+      {title:"My Body", type:"vocab", content:"认识身体部位"},
+      {title:"Body Parts", type:"vocab"},
+      {title:"Let's do!", type:"dialogue", lines:[
+        {who:"🐯 Toby", en:"Touch your nose!", zh:"摸摸你的鼻子！"},
+        {who:"👦 Pit", en:"Touch your ears!", zh:"摸摸你的耳朵！"},
+        {who:"👧 Pat", en:"Clap your hands!", zh:"拍拍你的手！"},
+        {who:"🐯 Toby", en:"Stamp your feet!", zh:"踺踺你的脚！"}
+      ]},
+      {title:"Body Song", type:"song", content:"Head, shoulders, knees and toes!\nKnees and toes!\nEyes and ears and mouth and nose!\nHead, shoulders, knees and toes!"}
+    ]
+  },
+  {
+    id:"unit6", name:"第六单元", nameEn:"Unit 6 \u00B7 My Family", icon:"👨‍👩‍👧‍👦",
+    vocab:[
+      {en:"father", zh:"爸爸", emoji:"👨"},
+      {en:"mother", zh:"妈妈", emoji:"👩"},
+      {en:"brother", zh:"哥哥/弟弟", emoji:"👦"},
+      {en:"sister", zh:"姐姐/妹妹", emoji:"👧"},
+      {en:"grandpa", zh:"爷爷/外公", emoji:"👴"},
+      {en:"grandma", zh:"奶奶/外婆", emoji:"👵"},
+      {en:"family", zh:"家庭", emoji:"👨‍👩‍👧‍👦"},
+      {en:"I love my", zh:"我爱我的", emoji:"💓"}
+    ],
+    textbook:[
+      {title:"My Family", type:"vocab", content:"认识家庭成员"},
+      {title:"Family Members", type:"vocab"},
+      {title:"Let's talk", type:"dialogue", lines:[
+        {who:"👧 Pat", en:"This is my father.", zh:"这是我的爸爸。"},
+        {who:"👦 Pit", en:"This is my mother.", zh:"这是我的妈妈。"},
+        {who:"🐯 Toby", en:"This is my family! I love them all!", zh:"这是我的家庭！我爱他们所有人！"}
+      ]},
+      {title:"Family Song", type:"song", content:"Father, mother, I love you!\nBrother, sister, I love you too!\nGrandpa, grandma, family is great!\nTogether we are a happy family!"}
+    ]
+  }
+];
+
+// ========== STATE ==========
+var currentUnit = null;
+var currentMode = null;
+var currentRound = 0;
+var totalScore = 0;
+var gameWords = [];
+var progress = {};
+var tbCurrentPage = 0;
+var tbUnitId = null;
+try { progress = JSON.parse(localStorage.getItem('joinin_progress') || '{}'); } catch(e) {}
+
+// ========== NAVIGATION ==========
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  if (id === 'unit-screen') renderUnits();
+}
+
+// ========== RENDER UNITS ==========
+function renderUnits() {
+  var grid = document.getElementById('unit-grid');
+  grid.innerHTML = UNITS.map(function(u) {
+    var p = progress[u.id] || {stars:0, best:0};
+    var starsHtml = '';
+    for (var i=0; i<3; i++) { starsHtml += i < (p.stars||0) ? '⭐' : '☆'; }
+    var pct = Math.min(100, ((p.stars||0)/3)*100);
+    return '<div class="unit-card">'+
+      '<div class="unit-icon">'+u.icon+'</div>'+
+      '<div class="unit-name">'+u.name+'</div>'+
+      '<div class="unit-name-en">'+u.nameEn+'</div>'+
+      '<div class="unit-stars">'+starsHtml+'</div>'+
+      '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+      '<div class="btn-row">'+
+        '<button class="btn btn-small btn-yellow" onclick="event.stopPropagation();openTextbook(\''+u.id+'\')">📚 查看课本</button>'+
+        '<button class="btn btn-small btn-accent" onclick="event.stopPropagation();selectUnit(\''+u.id+'\')">🎮 开始游戏</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+// ========== SELECT UNIT ==========
+function selectUnit(unitId) {
+  currentUnit = UNITS.find(function(u){ return u.id === unitId; });
+  document.getElementById('mode-unit-title').textContent = currentUnit.icon+' '+currentUnit.name+' · '+currentUnit.nameEn;
+  showScreen('mode-screen');
+}
+
+// ========== START GAME ==========
+function startGame(mode) {
+  currentMode = mode;
+  currentRound = 0;
+  totalScore = 0;
+  document.getElementById('game-score').textContent = '0';
+  var vocab = currentUnit.vocab.slice();
+  shuffle(vocab);
+  if (mode === 'match' || mode === 'memory') { gameWords = vocab.slice(0, 6); }
+  else { gameWords = vocab.slice(); shuffle(gameWords); }
+  updateProgress();
+  showScreen('game-screen');
+  document.getElementById('game-title').textContent = currentUnit.icon+' '+currentUnit.name+' · '+getModeName(mode);
+  if (mode === 'match') initMatch();
+  else if (mode === 'listen') initListen();
+  else if (mode === 'spell') initSpell();
+  else if (mode === 'memory') initMemory();
+}
+
+function getModeName(m) {
+  var names = {
+    match:'🔗 连线配对',
+    listen:'👂 听音选择',
+    spell:'✏️ 拼写挑战',
+    memory:'🧠 记忆翻牌'
+  };
+  return names[m] || m;
+}
+
+function updateProgress() {
+  var total = gameWords.length;
+  var dots = '';
+  for (var i=0; i<total; i++) {
+    var cls = i < currentRound ? 'done' : (i === currentRound ? 'current' : '');
+    dots += '<div class="progress-dot '+cls+'"></div>';
+  }
+  document.getElementById('game-progress').innerHTML = dots;
+}
+
+// BUG FIX: exitGame should NOT clear currentUnit so user can play other modes
+function exitGame() {
+  currentMode = null;
+  showScreen('mode-screen');
+}
+
+// ========== TEXTBOOK VIEWER ==========
+function openTextbook(unitId) {
+  tbUnitId = unitId;
+  tbCurrentPage = 0;
+  var unit = UNITS.find(function(u){ return u.id === unitId; });
+  if (!unit || !unit.textbook) return;
+  var overlay = document.getElementById('textbook-overlay');
+  document.getElementById('textbook-title').textContent = unit.icon + ' ' + unit.name + ' \u00B7 ' + unit.nameEn;
+  renderTextbookPages(unit);
+  overlay.style.display = 'flex';
+}
+
+function renderTextbookPages(unit) {
+  var pages = unit.textbook;
+  var vocab = unit.vocab;
+  var html = '';
+  pages.forEach(function(p, pi) {
+    var activeClass = pi === 0 ? ' active' : '';
+    html += '<div class="textbook-page'+activeClass+'" data-page="'+pi+'">';
+    html += '<h2>'+p.title+'</h2>';
+    if (p.type === 'vocab') {
+      if (p.content) html += '<p style="text-align:center;color:#666;margin-bottom:15px;">'+p.content+'</p>';
+      html += '<div class="vocab-grid">';
+      vocab.forEach(function(v) {
+        var se = v.en.replace(/'/g, "\\'");
+        html += '<div class="vocab-item" onclick="speak(\''+se+'\')">';
+        html += '<div class="v-icon">'+v.emoji+'</div>';
+        html += '<div class="v-en">'+v.en+'</div>';
+        html += '<div class="v-zh">'+v.zh+'</div></div>';
+      });
+      html += '</div>';
+    } else if (p.type === 'chars') {
+      html += '<div class="character-row">';
+      html += '<div class="character-card"><div class="c-avatar">\uD83D\uDC2F</div><div class="c-name">Toby</div><p style="font-size:.8em;color:#999;">\u8001\u864E\u5409\u7965\u7269</p></div>';
+      html += '<div class="character-card"><div class="c-avatar">\uD83D\uDC66</div><div class="c-name">Pit</div><p style="font-size:.8em;color:#999;">\u7537\u5B69</p></div>';
+      html += '<div class="character-card"><div class="c-avatar">\uD83D\uDC67</div><div class="c-name">Pat</div><p style="font-size:.8em;color:#999;">\u5973\u5B69</p></div>';
+      html += '<div class="character-card"><div class="c-avatar">\uD83D\uDC68</div><div class="c-name">Mr. Li</div><p style="font-size:.8em;color:#999;">\u8001\u5E08</p></div>';
+      html += '</div>';
+    } else if (p.type === 'dialogue') {
+      html += '<div class="dialogue-box">';
+      (p.lines||[]).forEach(function(l) {
+        html += '<div class="dialogue-line"><div class="d-avatar">'+l.who.split(' ')[0]+'</div>';
+        html += '<div class="d-text"><div class="d-en" style="font-size:.8em;color:#999;">'+l.who+'</div>';
+        html += '<div class="d-en" style="font-weight:700;font-size:1.1em;">'+l.en+'</div>';
+        html += '<div class="d-zh" style="color:#999;">'+l.zh+'</div></div></div>';
+      });
+      html += '<button class="btn btn-small btn-yellow" style="margin-top:10px;" onclick="speakAllDialogue()">\uD83D\uDD0A \u64AD\u653E\u5168\u90E8\u5BF9\u8BDD</button>';
+      html += '</div>';
+    } else if (p.type === 'song') {
+      html += '<div class="dialogue-box" style="text-align:center;">';
+      html += '<p style="font-size:1.2em;line-height:2;white-space:pre-line;font-weight:700;color:#333;">'+p.content+'</p>';
+      html += '<button class="btn btn-small btn-yellow" style="margin-top:10px;" onclick="speakSong()">\uD83C\uDFB5 \u64AD\u653E\u6B4C\u66F2</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  document.getElementById('textbook-pages').innerHTML = html;
+  updatePageIndicator();
+}
+
+function updatePageIndicator() {
+  var unit = UNITS.find(function(u){ return u.id === tbUnitId; });
+  if (!unit) return;
+  document.getElementById('page-indicator').textContent = (tbCurrentPage+1) + ' / ' + unit.textbook.length;
+}
+function prevTextbookPage() {
+  var unit = UNITS.find(function(u){ return u.id === tbUnitId; });
+  if (!unit || tbCurrentPage <= 0) return;
+  tbCurrentPage--;
+  document.querySelectorAll('.textbook-page').forEach(function(p,i){ p.classList.toggle('active', i === tbCurrentPage); });
+  updatePageIndicator();
+}
+function nextTextbookPage() {
+  var unit = UNITS.find(function(u){ return u.id === tbUnitId; });
+  if (!unit || tbCurrentPage >= unit.textbook.length-1) return;
+  tbCurrentPage++;
+  document.querySelectorAll('.textbook-page').forEach(function(p,i){ p.classList.toggle('active', i === tbCurrentPage); });
+  updatePageIndicator();
+}
+function closeTextbook() {
+  document.getElementById('textbook-overlay').style.display = 'none';
+  tbUnitId = null;
+}
+
+// ========== TTS ==========
+function speak(text, cb) {
+  if (!('speechSynthesis' in window)) { if(cb)cb(); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.1;
+  if (cb) u.onend = cb;
+  window.speechSynthesis.speak(u);
+}
+
+// ========== SCORING & SOUND ==========
+function addScore(pts) {
+  totalScore += pts;
+  var el = document.getElementById('game-score');
+  el.textContent = totalScore;
+  el.style.transform = 'scale(1.4)';
+  setTimeout(function(){ el.style.transform = 'scale(1)'; }, 200);
+}
+function playSound(type) {
+  try {
+    var ctx = new (window.AudioContext||window.webkitAudioContext)();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination); gain.gain.value = 0.12;
+    if (type === 'correct') {
+      osc.frequency.value = 523; osc.type = 'sine'; osc.start();
+      osc.frequency.setValueAtTime(659, ctx.currentTime+0.1);
+      osc.frequency.setValueAtTime(784, ctx.currentTime+0.2);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.4);
+      osc.stop(ctx.currentTime+0.4);
+    } else {
+      osc.frequency.value = 200; osc.type = 'square'; osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.3);
+      osc.stop(ctx.currentTime+0.3);
+    }
+  } catch(e) {}
+}
+
+// ========== SHUFFLE ==========
+function shuffle(arr) {
+  for (var i=arr.length-1; i>0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+}
+
+// ========== GAME 1: MATCH ==========
+var matchSelected = null;
+var matchPairs = [];
+function initMatch() {
+  currentRound = 0; matchPairs = []; updateProgress();
+  var area = document.getElementById('game-area');
+  var leftItems = gameWords.map(function(w,i){ return {en:w.en, zh:w.zh, emoji:w.emoji, idx:i, side:'left'}; });
+  var rightItems = gameWords.map(function(w,i){ return {en:w.en, zh:w.zh, emoji:w.emoji, idx:i, side:'right'}; });
+  shuffle(rightItems);
+  var lh = leftItems.map(function(w){ return '<div class="match-item" data-pair="'+w.idx+'" data-side="left" onclick="selectMatch(this,'+w.idx+',\'left\')">'+w.emoji+' '+w.en+'</div>'; }).join('');
+  var rh = rightItems.map(function(w){ return '<div class="match-item" data-pair="'+w.idx+'" data-side="right" onclick="selectMatch(this,'+w.idx+',\'right\')">'+w.zh+'</div>'; }).join('');
+  area.innerHTML = '<div class="match-area"><div class="match-left">'+lh+'</div><div class="match-right">'+rh+'</div></div>';
+  matchSelected = null;
+}
+function selectMatch(el, pairIdx, side) {
+  if (el.classList.contains('matched')) return;
+  if (!matchSelected) {
+    el.classList.add('selected'); matchSelected = {el:el, pairIdx:pairIdx, side:side};
+    var w = gameWords.find(function(x,i){ return i===parseInt(pairIdx); });
+    if (w && side==='left') speak(w.en);
+  } else if (matchSelected.el === el) { el.classList.remove('selected'); matchSelected = null; }
+  else {
+    if (matchSelected.pairIdx === pairIdx && matchSelected.side !== side) {
+      matchSelected.el.classList.add('matched'); el.classList.add('matched');
+      matchSelected = null; matchPairs.push(pairIdx); addScore(10); playSound('correct');
+      if (matchPairs.length === gameWords.length) setTimeout(function(){ showResult(); }, 600);
+    } else {
+      matchSelected.el.classList.add('wrong'); el.classList.add('wrong');
+      var prev = matchSelected;
+      setTimeout(function(){ prev.el.classList.remove('wrong','selected'); el.classList.remove('wrong'); }, 400);
+      matchSelected = null; playSound('wrong');
+    }
+  }
+}
+
+// ========== GAME 2: LISTEN ==========
+function initListen() { currentRound = 0; updateProgress(); renderListenRound(); }
+function renderListenRound() {
+  if (currentRound >= gameWords.length) { showResult(); return; }
+  updateProgress();
+  var correct = gameWords[currentRound];
+  var choices = [correct];
+  var pool = currentUnit.vocab.filter(function(w){ return w.en !== correct.en; });
+  shuffle(pool); choices = choices.concat(pool.slice(0,3)); shuffle(choices);
+  var safeEn = correct.en.replace(/'/g, "\\'");
+  var area = document.getElementById('game-area');
+  area.innerHTML = '<div class="listen-area">'+
+    '<p style="font-size:1.1em;color:#666;">👂 听听看，选择你听到的单词！</p>'+
+    '<button class="speaker-btn" onclick="speak(\''+safeEn+'\')">🔊</button>'+
+    '<p class="tts-hint">👆 点击喇叭播放发音</p>'+
+    '<div class="choice-grid">'+choices.map(function(c){
+      var sC = c.en.replace(/'/g, "\\'"); var sR = correct.en.replace(/'/g, "\\'");
+      return '<button class="choice-btn" onclick="checkListen(this,\''+sC+'\',\''+sR+'\')">'+c.emoji+' '+c.en+'</button>';
+    }).join('')+'</div></div>';
+  setTimeout(function(){ speak(correct.en); }, 500);
+}
+function checkListen(btn, chosen, correct) {
+  var btns = btn.parentElement.querySelectorAll('.choice-btn');
+  btns.forEach(function(b){ b.style.pointerEvents='none'; if(b.textContent.indexOf(correct)>=0) b.classList.add('correct'); });
+  if (chosen === correct) { btn.classList.add('correct'); addScore(10); playSound('correct'); }
+  else { btn.classList.add('wrong'); playSound('wrong'); }
+  currentRound++; setTimeout(function(){ renderListenRound(); }, 1200);
+}
+
+// ========== GAME 3: SPELL ==========
+var spellAttempt = [];
+function initSpell() { currentRound = 0; updateProgress(); renderSpellRound(); }
+function renderSpellRound() {
+  if (currentRound >= gameWords.length) { showResult(); return; }
+  updateProgress(); spellAttempt = [];
+  var word = gameWords[currentRound];
+  var letters = word.en.replace(/\s/g,'').split('');
+  var alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
+  var choices = letters.slice();
+  while (choices.length < letters.length+4) { choices.push(alphabet[Math.floor(Math.random()*26)]); }
+  shuffle(choices);
+  var se = word.en.replace(/'/g, "\\'");
+  var sc = word.en.replace(/\s/g,'').replace(/'/g, "\\'");
+  var area = document.getElementById('game-area');
+  area.innerHTML = '<div class="spelling-area">'+
+    '<div class="word-image">'+word.emoji+'</div>'+
+    '<p style="font-size:1.1em;color:#666;">拼出「'+word.zh+'」的英语单词</p>'+
+    '<button class="btn btn-small btn-yellow" onclick="speak(\''+se+'\')">🔊 听发音</button>'+
+    '<div class="letter-slots" id="spell-slots">'+letters.map(function(_,i){ return '<div class="letter-slot" data-idx="'+i+'" onclick="removeLetter('+i+')"></div>'; }).join('')+'</div>'+
+    '<div class="letter-choices">'+choices.map(function(l,i){ return '<button class="letter-choice" data-idx="'+i+'" onclick="pickLetter(this,\''+l+'\')">'+l.toUpperCase()+'</button>'; }).join('')+'</div>'+
+    '<button class="btn btn-small btn-accent" style="margin-top:15px;" id="spell-check-btn" onclick="checkSpelling(\''+sc+'\')">✅ 确认提交</button>'+
+  '</div>';
+  setTimeout(function(){ speak(word.en); }, 600);
+}
+function pickLetter(btn, letter) {
+  if (btn.classList.contains('used')) return;
+  var si = spellAttempt.length;
+  spellAttempt.push({letter:letter, btn:btn}); btn.classList.add('used');
+  var slot = document.querySelector('.letter-slot[data-idx="'+si+'"]');
+  if (slot) { slot.textContent = letter.toUpperCase(); slot.classList.add('filled'); }
+}
+function removeLetter(idx) {
+  if (idx !== spellAttempt.length-1 || spellAttempt.length===0) return;
+  var r = spellAttempt.pop(); r.btn.classList.remove('used');
+  var slot = document.querySelector('.letter-slot[data-idx="'+idx+'"]');
+  if (slot) { slot.textContent = ''; slot.classList.remove('filled'); }
+}
+function checkSpelling(correct) {
+  var answer = spellAttempt.map(function(s){ return s.letter; }).join('');
+  var cb = document.getElementById('spell-check-btn');
+  if (answer === correct) {
+    addScore(15); playSound('correct');
+    cb.textContent = '🎉 正确！太棒了！'; cb.className = 'btn btn-small btn-secondary';
+    currentRound++; setTimeout(function(){ renderSpellRound(); }, 1200);
+  } else {
+    playSound('wrong');
+    cb.textContent = '❌ 再试一次！'; cb.style.background = '#FF4444'; cb.style.color = 'white';
+    setTimeout(function(){ cb.textContent = '✅ 确认提交'; cb.style.background = ''; cb.style.color = ''; cb.className = 'btn btn-small btn-accent'; }, 1000);
+    spellAttempt.forEach(function(s){ s.btn.classList.remove('used'); });
+    spellAttempt = [];
+    document.querySelectorAll('.letter-slot').forEach(function(s){ s.textContent=''; s.classList.remove('filled'); });
+  }
+}
+
+// ========== GAME 4: MEMORY ==========
+var memoryFlipped = [], memoryMatched = [], memoryLocked = false;
+function initMemory() {
+  memoryFlipped = []; memoryMatched = []; memoryLocked = false;
+  currentRound = 0; totalScore = 0;
+  document.getElementById('game-score').textContent = '0';
+  var cards = [];
+  gameWords.forEach(function(w,i){
+    cards.push({id:i, type:'en', text:w.en, emoji:w.emoji, display:w.emoji+'<br>'+w.en});
+    cards.push({id:i, type:'zh', text:w.zh, emoji:w.emoji, display:w.emoji+'<br>'+w.zh});
+  });
+  shuffle(cards);
+  var area = document.getElementById('game-area');
+  area.innerHTML = '<div class="memory-grid">'+cards.map(function(c){
+    var st = c.text.replace(/'/g, "\\'");
+    return '<div class="memory-card" data-idx="'+c.id+'" data-type="'+c.type+'" data-pair="'+c.id+'" data-text="'+st+'" onclick="flipMemory(this)"><div class="memory-card-inner"><div class="memory-card-front">❓</div><div class="memory-card-back">'+c.display+'</div></div></div>';
+  }).join('')+'</div>';
+  updateMemoryProgress();
+}
+function updateMemoryProgress() {
+  var dots = '';
+  for (var i=0; i<gameWords.length; i++) { dots += '<div class="progress-dot '+(i<memoryMatched.length?'done':'')+'"></div>'; }
+  document.getElementById('game-progress').innerHTML = dots;
+}
+function flipMemory(card) {
+  if (memoryLocked || card.classList.contains('flipped')||card.classList.contains('matched')) return;
+  if (memoryFlipped.length >= 2) return;
+  card.classList.add('flipped'); memoryFlipped.push(card);
+  if (card.dataset.type === 'en') speak(card.dataset.text);
+  if (memoryFlipped.length === 2) {
+    memoryLocked = true;
+    var a = memoryFlipped[0], b = memoryFlipped[1];
+    if (a.dataset.pair === b.dataset.pair && a.dataset.type !== b.dataset.type) {
+      a.classList.add('matched'); b.classList.add('matched');
+      memoryMatched.push(a.dataset.pair); memoryFlipped = []; memoryLocked = false;
+      addScore(10); playSound('correct'); updateMemoryProgress();
+      if (memoryMatched.length === gameWords.length) setTimeout(function(){ showResult(); }, 800);
+    } else {
+      playSound('wrong');
+      setTimeout(function(){ a.classList.remove('flipped'); b.classList.remove('flipped'); memoryFlipped = []; memoryLocked = false; }, 800);
+    }
+  }
+}
+
+// ========== TEXTBOOK SPEAK HELPERS ==========
+function speakAllDialogue() {
+  var unit = UNITS.find(function(u){ return u.id === tbUnitId; });
+  if (!unit) return;
+  var page = unit.textbook[tbCurrentPage];
+  if (page && page.lines) {
+    var texts = page.lines.map(function(l){ return l.en; });
+    speakSequence(texts, 0);
+  }
+}
+function speakSong() {
+  var unit = UNITS.find(function(u){ return u.id === tbUnitId; });
+  if (!unit) return;
+  var page = unit.textbook[tbCurrentPage];
+  if (page && page.content) {
+    speak(page.replace(/\\n/g, '. '));
+  }
+}
+function speakSequence(texts, idx) {
+  if (idx >= texts.length) return;
+  speak(texts[idx], function() {
+    setTimeout(function(){ speakSequence(texts, idx+1); }, 800);
+  });
+}
+
+// ========== RESULT SCREEN ==========
+function showResult() {
+  var maxScore = currentMode==='spell' ? gameWords.length*15 : gameWords.length*10;
+  var pct = maxScore>0 ? totalScore/maxScore : 0;
+  var stars = pct>=0.9 ? 3 : pct>=0.6 ? 2 : pct>0 ? 1 : 0;
+  var msgs = ['继续加油，你可以的！💪','不错哦，再练练会更好！😊','很好，你真厉害！👏','太棒了，你是英语小天才！🏆'];
+  if (!progress[currentUnit.id]) progress[currentUnit.id] = {stars:0, best:0};
+  if (stars > progress[currentUnit.id].stars) progress[currentUnit.id].stars = stars;
+  if (totalScore > progress[currentUnit.id].best) progress[currentUnit.id].best = totalScore;
+  try { localStorage.setItem('joinin_progress', JSON.stringify(progress)); } catch(e) {}
+  var starsHtml = '';
+  for (var i=0; i<3; i++) starsHtml += i<stars ? '⭐' : '☆';
+  var container = document.getElementById('result-overlay-container');
+  container.innerHTML = '<div class="result-overlay" onclick="closeResult()">'+
+    '<div class="result-card" onclick="event.stopPropagation()">'+
+      '<div style="font-size:2em;">'+currentUnit.icon+'</div>'+
+      '<h3 style="margin:10px 0;">'+currentUnit.name+'</h3>'+
+      '<div class="result-stars">'+starsHtml+'</div>'+
+      '<div class="result-score">'+totalScore+' 分</div>'+
+      '<div class="result-msg">'+msgs[stars]+'</div>'+
+      '<button class="btn btn-primary" onclick="closeResult();startGame(\''+currentMode+'\')">🔁 再来一次</button>'+
+      '<button class="btn btn-back" style="display:block;margin:10px auto 0;" onclick="closeResult();showScreen(\'mode-screen\')">↩️ 返回选择</button>'+
+    '</div></div>';
+  if (stars >= 2) spawnConfetti();
+}
+function closeResult() { document.getElementById('result-overlay-container').innerHTML = ''; }
+function spawnConfetti() {
+  var colors = ['#FF6B35','#FFD23F','#06D6A0','#C77DFF','#FF6B9D','#87CEEB','#FF1493'];
+  for (var i=0; i<60; i++) {
+    var p = document.createElement('div'); p.className = 'confetti-piece';
+    p.style.left = Math.random()*100+'%';
+    p.style.top = -(Math.random()*20)+'px';
+    p.style.width = (Math.random()*10+6)+'px';
+    p.style.height = (Math.random()*10+6)+'px';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+    p.style.animationDuration = (Math.random()*2+2)+'s';
+    p.style.animationDelay = Math.random()*0.5+'s';
+    document.body.appendChild(p);
+    setTimeout(function(){ p.remove(); }, 3500);
+  }
+}
+
+// ========== INIT ==========
+showScreen('start-screen');
+setTimeout(function(){ try { speak('Hello! Welcome to Join In!'); } catch(e) {} }, 1000);
+</script>
+</body>
+</html>
